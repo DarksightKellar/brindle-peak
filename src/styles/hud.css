@@ -117,6 +117,14 @@
    Not its result: that stays ten seconds, and critic round 48 finished the dam with the next step of the
    same errand ("Get Corm…") gone from under the goal, and thought it dropped. */
 #ui:has(.ui-activity:not([hidden]):not(.is-result)) .ui-hud__next { visibility: hidden; }
+/* Beside the result card it keeps clear of it, and drops the line about a thing nearby: critics rounds 154 and
+   155 read the Otter Slide's card lying over the end of "Next: … the map can take you back". The card sits
+   316 px in from the right edge (ui.css .ui-activity), so the centred line stays inside twice that. */
+#ui:has(.ui-activity.is-result:not([hidden])) .ui-hud__next { max-width: min(720px, max(360px, calc(100vw - 664px))); }
+#ui:has(.ui-activity.is-result:not([hidden])) .ui-hud__aside { display: none; }
+/* A conversation has the screen: the goal lines and the compass wait above it until it ends. Critic round 154
+   read "Tell Edda the aurora is up — here" and a "Next:" line lying over the mast through the radio call. */
+#ui:has(.ui-dlg:not([hidden])) :is(.ui-hud__goal, .ui-hud__compass, .ui-hud__next) { visibility: hidden; }
 /* With no story step to point at, the errand is the goal: its mark is the goal's. */
 .ui-hud__next.is-goal::before { background: var(--lantern); border-color: #7E5334; }
 /* Which way round, when the goal is behind: two chevrons outside the edge the diamond is pinned to. */

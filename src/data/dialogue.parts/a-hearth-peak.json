@@ -4,9 +4,9 @@
     "speaker": "nana",
     "lines": [
       "Oh, there you are! Come here and let me look at you. That long road's worn you thin.",
-      "I'm sorry, love, you've come at a bad time. The radio's gone quiet. The set up at the mast on Brindle Peak has run out of power, and nobody can get through.",
+      "I'm sorry, love, you've come at a bad time. The radio's gone quiet. The big set at the mast on Brindle Peak has run out of power, and nobody can get through.",
       "Bram, who looks after the woodstore by the big pine, keeps spare batteries. Would you fetch them for me?",
-      "And take my old camera with you. Edda, who keeps the set up there, has been wanting one for ages. She'll tell you why."
+      "And take my old camera with you. Edda, who minds the radio on the peak, has been wanting one for ages. She'll tell you why."
     ],
     "choices": [
       {
@@ -257,7 +257,7 @@
     "speaker": "bram",
     "lines": [
       "When a pile's straight, you just count the rows. When it's crooked, you have to count every single log. I've counted it three times today and got three different numbers.",
-      "And I can't go into winter with three numbers. I need the one."
+      "And I can't go into winter with three numbers. I need the one. So if you'd put that end back up for me, I'd be glad of it."
     ],
     "next": "bram-how"
   },

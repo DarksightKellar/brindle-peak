@@ -83,7 +83,8 @@ export const NANA_HEARD: Readonly<Record<string, string>> = {
   'ivy-springs': "Ivy says the pools are warm again, and that's as near as she'll come to thanks.",
   'corm-news': "Corm came round with the news, and every word of it was true. I nearly dropped the kettle.",
   'jory-first-step': "Little Jory at the springs had a foot out of the water. Imagine.",
-  'tuck-rope': "Bram's rope is up on Tuck's bridge. And those two haven't spoken in years!",
+  // On the radio, as Gus's is: Pip never told Nana, and critic round 155 asked how she knew.
+  'tuck-rope': "Bram was on the radio, telling the whole valley his rope is up on Tuck's bridge. And those two haven't spoken in years!",
   'sable-kite': "Sable filed a report with something in it besides 'windy'. She'll be insufferable.",
   'chimney-line': "Tuck's talking about climbing the chimney on the ridge. Tuck, climbing! I'll believe it when I see it.",
 };

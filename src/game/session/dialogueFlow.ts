@@ -88,8 +88,31 @@ const LATER = '§later';
  * read as a door closed rather than an offer kept open.
  */
 function laterNode(speaker: string): DialogueNode {
-  return { id: LATER, speaker, lines: ["No hurry. Have a look about first, and ask me again when you come back by."] };
+  return { id: LATER, speaker, lines: [LATER_LINES[speaker] ?? "No hurry. Have a look about first, and ask me again when you come back by."] };
 }
+
+/**
+ * Each villager's own way of saying it: critic round 154 heard Bram and Gus give the very same words, which
+ * read as the game talking rather than either of them.
+ */
+const LATER_LINES: Readonly<Record<string, string>> = {
+  nana: "That's all right, love. Have a look about first, and ask me again when you come back by.",
+  bram: "It'll keep. The pile isn't going anywhere, and neither am I. Ask me again when you come back by.",
+  gus: "Oh, take your time! The bells aren't going anywhere. Come and ask me again when you're back this way.",
+  orla: "That's all right, love. The oven's on all night anyway, so ask me again when you come back by.",
+  ilsa: "Fair enough. It's waited this long, and it can wait a bit more. Ask me again when you're back in the pines.",
+  hollis: "Suit yourself. I've got one mitten now, and I'll still have one when you come back by.",
+  tamsin: "No rush at all. I'll keep my needles going while I wait, and you can ask me again when you're passing.",
+  fen: "Then ask me another time. I'll be here in the pines. I usually am.",
+  skiff: "I thought you might say that. It'll still be here when you come back by, and so will I.",
+  margit: "I'll write down that you said not yet. Ask me again when you come back by, and I'll write that down too.",
+  pell: "Of course. The post can wait a little, whatever folk tell you. Ask me again when you come back round.",
+  ivy: "Please yourself. The pools will still be here, so ask me again when you come back by.",
+  corm: "Well, that's news in itself. Ask me again when you come back by, and I'll tell you the whole of it.",
+  jory: "That's all right. I'll still be here with my feet in the warm. Ask me again when you come back.",
+  sable: "I'll put that in the report. The wind isn't going anywhere, so ask me again when you come back by.",
+  edda: "That's all right. The mast and I will still be here. Ask me again when you come back up.",
+};
 
 /**
  * Talking to the same villager again before walking off. Critic round 69 said "not now" to Orla, pressed

@@ -139,7 +139,7 @@ describe('a conversation that hands between speakers', () => {
     // Pip puts it in Pip's own words, not a bracketed menu line (critic round 74).
     expect(yes.asked).toEqual(['i could look out for it on the trail.']);
     expect(yes.took).toBe(1);
-    expect(run(1)).toMatchObject({ took: 0, left: 1, last: "No hurry. Have a look about first, and ask me again when you come back by." }); // "not now." gets a reply
+    expect(run(1)).toMatchObject({ took: 0, left: 1, last: "Then ask me another time. I'll be here in the pines. I usually am." }); // "not now." gets a reply, in Fen's own words
     expect(yes.left).toBe(0);
     // An answer that already says yes takes it, with no second question; the other answer still asks.
     expect(run(0, 'orla', 'orla-root')).toMatchObject({ took: 1, asked: [] }); // "i'll ask skiff."
