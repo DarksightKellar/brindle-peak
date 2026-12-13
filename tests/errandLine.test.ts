@@ -76,6 +76,19 @@ describe('the line under the goal', () => {
     expect(line.trackedId()).toBe('later');
   });
 
+  it('lets a followed villager go once Pip has talked to them, even to say not now (critic round 151)', () => {
+    const s = fresh();
+    const line = createErrandLine(guide);
+    line.pick(s, { x: 0, z: 0 });
+    line.track(s, 'see:later');
+    line.pick(s, { x: 0, z: 0 });
+    expect(line.trackedId()).toBe('see:later');
+    s.talkedAt.hollis = (s.talkedAt.hollis ?? 0) + 1; // he asks, Pip says "not now."
+    s.flags['declined:later'] = true;
+    line.pick(s, { x: 0, z: 0 });
+    expect(line.trackedId()).toBeNull();
+  });
+
   it('a followed thing to try picked again is let go (critic round 128)', () => {
     const s = fresh();
     const line = createErrandLine(guide);

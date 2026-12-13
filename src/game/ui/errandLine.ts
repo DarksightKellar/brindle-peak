@@ -139,6 +139,8 @@ export function createErrandLine(guide: GuideContent): ErrandLine {
   const single = new Map<string, GuideContent>();
   let seeded = false;
   let tracked: string | null = null;
+  /** The `see:` pick being followed, and how many talks Pip had had with its villager then. */
+  let seenFrom: { id: string; talks: number } | null = null;
   let pinned = false;
   /** The player picked the story: no errand line until they pick one or take a new one on. */
   let story = false;
@@ -210,8 +212,15 @@ export function createErrandLine(guide: GuideContent): ErrandLine {
           pinned = true;
         }
       }
+      // A followed villager is let go once Pip has talked to them, offer taken or not: critic round 151 said
+      // "not now." to Margit and still read "Following: Go and see Margit … 7 u · ahead" standing beside her.
+      const giver = tracked !== null && tracked.startsWith(SEE) ? seeOf(tracked, s, guide)?.npc.id ?? null : null;
+      const talks = giver !== null ? s.talkedAt[giver] ?? 0 : 0;
+      if (giver === null || seenFrom?.id !== tracked) seenFrom = giver !== null && tracked !== null ? { id: tracked, talks } : null;
+      const talkedSince = seenFrom !== null && talks > seenFrom.talks;
       // A followed thing to try is let go once it has been done.
-      if (tracked !== null && whim(tracked) && !live(tracked, s)) {
+      if (tracked !== null && whim(tracked) && (!live(tracked, s) || talkedSince)) {
+        seenFrom = null;
         tracked = null;
         if (pinned) unpin(s);
         pinned = false;
