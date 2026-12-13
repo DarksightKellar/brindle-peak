@@ -251,7 +251,9 @@ export function createSession(opts: SessionOptions): Session {
     // Under a page it goes at once: its slide away is timed by the clock, and a page opened over it in a slow
     // or hidden tab had the print still lying across the Quests page (critic round 126).
     if (ui.journal.isOpen() || ui.menu.isOpen()) polaroid.dismiss(true);
-    else if (busyNow && !wasBusy) polaroid.dismiss();
+    // So under an activity starting, which needs the view: critic round 150 still had the steam print lying across
+    // the Otter Slide's first ring, its slide away not yet run.
+    else if (busyNow && !wasBusy) polaroid.dismiss(runner.isRunning());
     // An activity's result card goes once someone starts talking: critic round 127 had the woodpile's card
     // still up at the screen's edge through the talk that followed.
     if (flow.isOpen() || ui.journal.isOpen()) runner.dismissResult();

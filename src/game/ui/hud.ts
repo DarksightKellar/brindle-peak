@@ -377,8 +377,15 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
         }
         errandTarget = step?.target ?? null;
         const errandRoute = errandTarget ? trailAim(errandTarget) : null;
-        errandAim = errandRoute?.aim ?? errandTarget;
-        const walked = step && errandRoute && step.distance !== null ? { ...step, distance: Math.round(errandRoute.distance) } : step;
+        // Round a building in the way it is the walk round, as the strip says when it follows this errand: critic
+        // round 150 read "21 u" on the line and "24 u" on the chip by Gus's shop, and couldn't tell they were one.
+        const roundErrand = !errandRoute && errandTarget ? aroundAim(buildings, lastFrom, errandTarget) : null;
+        // Its way, too, is round the corner the strip turns to: the same spot had "to your right" on the line and
+        // "to your left" on the chip.
+        errandAim = errandRoute?.aim ?? roundErrand?.aim ?? errandTarget;
+        const walked = step && step.distance !== null && (errandRoute || roundErrand)
+          ? { ...step, distance: Math.round((errandRoute ?? roundErrand)!.distance) }
+          : step;
         heldTarget = liveTarget();
         // The feather's one line outranks an errand for its few seconds; the errand is still in the journal.
         // So does a thing to do coming near for the first time (hudNearby.ts), for its few seconds.

@@ -205,7 +205,8 @@ export function nextStepFor(
       stepIndex: now.index,
       // Already standing in the zone, the step can only pass on a fresh way in: critic round 45 hopped to
       // Pinewind Wood for Jory's walk and read the same line with nothing to do.
-      stepText: inside ? `${now.step.text} You're in it: walk out and back in.` : now.step.text,
+      // Critic round 150 read "You're in it: walk out and back in" after hopping there, and felt stuck.
+      stepText: inside ? `${now.step.text} You're in ${content.zoneNames[when.id as ZoneId] ?? 'it'} already, so step out past its edge and walk back in to count it.` : now.step.text,
       ...placed,
     };
   }
