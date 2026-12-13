@@ -363,10 +363,6 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
             // away" crowding the compass, with "15 u to the trail" on the chip under it.
             ? `${line.replace(/\.$/, '')} — ${atHand(pointed) ? HERE : `${formatDistance(storyAway)}${goalDistance !== undefined && !goalStraight ? BY_TRAIL : ''}`}`
             : line;
-        if (goal !== lastGoal) {
-          lastGoal = goal;
-          goalEl.textContent = goal;
-        }
         // Derived every frame (a dozen comparisons over a table); the DOM is touched only on change.
         // One errand, the tracked one, stays on screen until it is done (errandLine.ts).
         const step = nextAllowed && errands ? errands.pick(s, p.pos) : null;
@@ -437,6 +433,14 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
         const farOff = (walked?.distance ?? 0) > FAR_ERRAND || hop !== '';
         const backTo = errandRoute && errandRoute.off >= OFF_TRAIL && errandTarget !== pointed && !sameTrail && !farOff ? backOn(errandRoute.off) : '';
         const errandText = step ? `${now}${said}${errandRoute && walked?.distance !== null && !here && !(errandTarget && errandRoute.aim.x === errandTarget.x && errandRoute.aim.z === errandTarget.z) ? `${BY_TRAIL}${backTo}` : ''}${here || homeward ? '' : errandWay(errandAim)}${hop}` : '';
+        // Under an errand's line the hello keeps to its name and place: critic round 145 read "say hello to
+        // Tamsin … 42 u, on your left" over "Next: … 450 u, ahead", two ways and two numbers at once, with the
+        // strip's number the second's. The hello's way and number come back once nothing is under it.
+        const shownGoal = unmet && errandText !== '' ? line : goal;
+        if (shownGoal !== lastGoal) {
+          lastGoal = shownGoal;
+          goalEl.textContent = shownGoal;
+        }
         if (feather.line !== '') writeNext(feather.line, null);
         // Two lines at most under the compass: critic round 57 read four, "Now on the line", the errand,
         // its wrap and a nearby line. The nearby line waits while the switch is being said.

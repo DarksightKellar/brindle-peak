@@ -127,6 +127,8 @@
 .is-turn-right .ui-hud__compass-turn { left: calc(100% + 3px); animation: turn-right 900ms steps(2, end) infinite; }
 .is-turn-right .ui-hud__compass-turn i { border-left: 7px solid var(--lantern); border-right: 0; }
 .is-turn-right .ui-hud__compass-dist { left: calc(100% + 22px); }
+/* In the viewfinder the frame says which way to turn; the chip's way to the start post behind Pip did not agree. */
+.is-framing .ui-hud__compass-dist { visibility: hidden; }
 @keyframes turn-left { 50% { transform: translateX(-3px); } }
 @keyframes turn-right { 50% { transform: translateX(3px); } }
 .ui-hud__compass-feather { position: absolute; z-index: 1; top: 0; transform: translateX(-50%); display: flex; padding: 1px; color: var(--lantern); background: var(--panel); border: 1px solid var(--lantern); animation: feather-glint 1400ms steps(2, end) infinite; }

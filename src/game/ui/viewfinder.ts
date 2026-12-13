@@ -36,7 +36,12 @@ export function createViewfinder(root: HTMLElement): Viewfinder {
   return {
     update(blend, centred): void {
       const show = blend > 0.02;
-      if (frame.hidden === show) frame.hidden = !show;
+      if (frame.hidden === show) {
+        frame.hidden = !show;
+        // The HUD hides the compass's way chip while framing (hud.css): critic round 145 read "7 u, behind
+        // you, to your left" on it, the start post behind Pip, under the frame's "Turn right until it is centred".
+        root.classList.toggle('is-framing', show);
+      }
       if (!show) return;
       frame.style.opacity = String(Math.min(1, blend * 1.25));
       if (centred !== wasCentred) {

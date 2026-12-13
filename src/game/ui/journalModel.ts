@@ -158,14 +158,16 @@ export function formatJournal(s: GameState, content: JournalContent = {}): Journ
       (content.quests ?? [])
         .filter((q) => s.flags[`declined:${q.id}`] === true && s.quests[q.id] === undefined)
         .map((q) => {
-          const who = NPCS.find((n) => n.id === q.giver)?.name ?? q.giver;
+          const npc = NPCS.find((n) => n.id === q.giver);
+          const who = npc?.name ?? q.giver;
           return {
             id: q.id,
             title: q.title,
             status: 'available' as const,
             step: 0,
             // Not "you said not now": Escape at the question leaves it too, and critic round 35 hadn't said it.
-            stepText: `${who} asked. Talk to ${who} again to take it on.`,
+            // With how far and which way, as the waiting ones say it (critic round 145).
+            stepText: `${who} asked. Talk to ${who} again to take it on${npc ? `, ${awayTo(npc.pos)}` : ''}.`,
             nextText: null,
             epilogue: q.blurb,
             trackable: false,
