@@ -71,7 +71,9 @@ export const NANA_HEARD: Readonly<Record<string, string>> = {
   'wren-sounds': "Wren tells me her book's full, and the last page isn't even in her own words.",
   'tamsin-headband': "Hollis came by in a green headband, tight round the ears. Says the marten from the pines made it. He looked pleased, for Hollis.",
   'fen-ledger': "Fen asked Tamsin a question, I hear. Fen, asking somebody something! Twenty years I've known that owl.",
-  'ilsa-kindling': "Ilsa sat down in my kitchen and didn't get up for ten minutes. I don't know what you said.",
+  // Ilsa goes down tomorrow (her own line and the end card), so Nana hears it on her step, not at her table
+  // (critic round 156 caught her sitting in Nana's kitchen the same night).
+  'ilsa-kindling': "Ilsa stopped at my step on her way home and told me she's going down to Ivy's tomorrow, carrying nothing at all. I don't know what you said to her.",
   'skiff-sled': "Skiff says his sled's out at last. He sounded almost cheerful. Well, nearly.",
   'margit-ice': "Margit has a new line in her record, and won't tell me what it is.",
   'orla-flour': "One of those soups in your bag is mine, I expect. Orla fusses. I'll pretend I needed it.",

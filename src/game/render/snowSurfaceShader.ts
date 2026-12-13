@@ -146,6 +146,11 @@ vec2 snowSlope = vec2(0.0);
   if (onLake && uSnowLook.w > 0.0) {
     float grain = snowNoise(snowP / 44.0 + 2.0) * 0.65 + snowNoise(snowP / 17.0 + 8.0) * 0.35;
     vec3 tone = mix(mix(uIceDeep, uIceMid, grain), uIceHi, smoothstep(0.7, 1.0, lakeD) * 0.8);
+    // Black ice and wind-frosted ice in broad fields some 40 to 80 u across, with soft edges: critics
+    // rounds 154 to 157 crossed the Reach as one even blue, the same blue as the snow round it at dusk.
+    float field = snowNoise(snowP / 64.0 + 31.0) * 0.8 + snowNoise(snowP / 23.0 + 17.0) * 0.2;
+    tone = mix(tone, uIceDeep * 0.55, smoothstep(0.55, 0.68, field) * 0.75 * (1.0 - smoothstep(0.8, 0.98, lakeD)));
+    tone = mix(tone, uIceFrost, smoothstep(0.57, 0.7, 1.0 - field) * 0.6);
     diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb / max(vColor.rgb, vec3(1e-3)) * tone, uSnowLook.w);
   }
   vec2 w = uSnowWind, c = vec2(-w.y, w.x);

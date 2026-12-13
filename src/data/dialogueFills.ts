@@ -174,7 +174,8 @@ export const DIALOGUE_FILLS: Readonly<Record<string, (s: GameState) => string[]>
   'hollis-idle': (s) => {
     const fen = s.quests['fen-ledger']?.status;
     return [
-      "My mitten's back on its hook, where it belongs.",
+      // His own back on the hook, his spare on Pip: critic round 157 read "back on its hook" after "have my spare" as one mitten.
+      "My own mitten's back on its hook, and you've got the spare. That's both of them looked after.",
       fen === 'active' || fen === 'complete'
         ? 'I said sorry to Fen, the owl. It took me three goes. He nodded.'
         : "I still owe Fen, the owl, an apology. I'm working up to it.",

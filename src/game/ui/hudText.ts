@@ -47,8 +47,10 @@ export function goalLine(
     // 70 read three lines crowding the compass, the top one two clauses long).
     // So does a thing to try that Pip chose to follow from the journal: critic round 127 followed the Market
     // Lamps with no errand under way, and the goal line and the compass stayed on Gus.
+    // With an errand under way it names nobody else: critics rounds 156 and 157 read "say hello to Hollis"
+    // over a "Next:" line pointing at Jory, two people in two places at once. The hello waits its turn.
     return errand
-      ? `After your errands, say hello to ${unmet.name}, in ${unmet.zone}.`
+      ? 'See your errands through. There are still neighbours to meet after that.'
       : following
         ? `Once you've had a go, say hello to ${unmet.name}, in ${unmet.zone}.`
         : `Go and say hello to ${unmet.name}, in ${unmet.zone}.`;

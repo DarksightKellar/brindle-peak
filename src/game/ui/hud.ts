@@ -311,7 +311,10 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
     if (key !== lastNext) {
       lastNext = key;
       nextEl.textContent = text;
-      if (aside !== '') {
+      // Never three deep: a line that already wraps keeps the screen's top to itself, and the thing nearby
+      // waits (critics rounds 154 to 157 read the goal, a wrapped "Next:" and a nearby line over the sky).
+      const wraps = aside !== '' && !nextEl.hidden && nextEl.offsetHeight > 1.6 * parseFloat(getComputedStyle(nextEl).lineHeight || '18');
+      if (aside !== '' && !wraps) {
         const small = document.createElement('span');
         small.className = 'ui-hud__aside';
         small.textContent = aside;

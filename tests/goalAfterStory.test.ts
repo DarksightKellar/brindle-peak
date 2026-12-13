@@ -33,7 +33,7 @@ describe('the goal after the story', () => {
     expect(goalLine(s, null, { name: 'Fen', zone: ZONE_NAMES.pinewind })).toBe(`Go and say hello to Fen, in ${ZONE_NAMES.pinewind}.`);
     // With an errand under way, the line names it before the hello (critic round 40).
     s.quests.errand = { status: 'active', step: 0 };
-    expect(goalLine(s, null, { name: 'Fen', zone: ZONE_NAMES.pinewind })).toBe(`After your errands, say hello to Fen, in ${ZONE_NAMES.pinewind}.`);
+    expect(goalLine(s, null, { name: 'Fen', zone: ZONE_NAMES.pinewind })).toBe('See your errands through. There are still neighbours to meet after that.');
     delete s.quests.errand;
     // Following a thing to try from the journal, the line names it before the hello (critic round 127).
     expect(goalLine(s, null, { name: 'Fen', zone: ZONE_NAMES.pinewind }, true)).toBe(`Once you've had a go, say hello to Fen, in ${ZONE_NAMES.pinewind}.`);
