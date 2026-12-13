@@ -202,9 +202,9 @@ describe('journal model', () => {
     expect(rows).toHaveLength(errands.length);
     const waiting = rows.filter((q) => q.status === 'locked');
     expect(waiting.length).toBeGreaterThan(0);
-    // Each says what it's about, not only who and where (critic round 74).
-    expect(waiting.find((q) => q.id === 'gus-ledger')?.stepText).toBe(
-      'Gus sells bells, but he has never once heard the big one ring. Go and see Gus, in Hollowpine Hamlet.',
+    // Each says what it's about, not only who and where (critic round 74), and how far and which way (143).
+    expect(waiting.find((q) => q.id === 'gus-ledger')?.stepText).toMatch(
+      /^Gus sells bells, but he has never once heard the big one ring\. Go and see Gus, in Hollowpine Hamlet, \d+ u (north|south|east|west|northeast|northwest|southeast|southwest)\.$/,
     );
     expect(waiting.find((q) => q.id === 'orla-night-bake')?.stepText).toBe(
       'Four loaves could become nine, if nobody goes to bed. Orla will have this one after Four Loaves.',

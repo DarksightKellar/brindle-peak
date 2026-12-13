@@ -15,6 +15,7 @@
  */
 
 import { angleDelta } from '../../core/contracts';
+import { compassWord, formatDistance } from '../../core/guide/compass';
 import type {
   ActivityDef, ActivityHost, ActivityInstance, ActivityReadout, ActivityResult, MarkerSpec, Vec2,
 } from '../../core/contracts';
@@ -263,7 +264,13 @@ export class RaceActivity implements ActivityInstance {
   }
 
   summary(): string | null {
-    if (this.stage === 'aborted' && this.left) return WORDS.raceLeft;
+    if (this.stage === 'aborted' && this.left) {
+      const from = this.runner ?? this.def.pos;
+      const dx = this.def.pos.x - from.x;
+      const dz = this.def.pos.z - from.z;
+      const hoops = this.course.look === 'hoop' && this.reached > 0 ? ` after ${this.reached} of ${this.course.gates.length} hoops` : '';
+      return WORDS.raceLeft(`${formatDistance(Math.hypot(dx, dz))} to the ${compassWord(dx, dz)}`, hoops);
+    }
     if (this.stage !== 'done') return null;
     const total = this.course.gates.length;
     if (this.course.look === 'lantern') return WORDS.lanternResult(total);

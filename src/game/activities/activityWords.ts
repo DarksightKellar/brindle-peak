@@ -89,7 +89,11 @@ export const WORDS = {
   gateWay: (metres: number, way: 'ahead' | 'left' | 'right' | 'behind', round: 'left' | 'right' = 'left'): string =>
     `${Math.round(metres)} u ${way === 'ahead' ? 'ahead' : way === 'behind' ? `behind you, to your ${round}` : `on your ${way}`}`,
   /** A race walked away from: it ends, and says so. */
-  raceLeft: "You left the course, so the run's off. The start is right where it was.",
+  // Where the start is from where the run ended, and how many hoops a glide got through: critic round 143
+  // glided off the Thermal Descent after two hoops and read only "the start is right where it was", far
+  // below it.
+  raceLeft: (start: string, hoops = ''): string =>
+    `You left the course${hoops}, so the run's off. The start is ${start}.`,
   /** Most of the way to leaving it: said before the run is off, not only after (critic round 77). */
   raceStray: "You're wandering off the course. Turn back for the next one, or the run ends",
   // Woodpile: a crooked press, before the log came square or after it swung past.

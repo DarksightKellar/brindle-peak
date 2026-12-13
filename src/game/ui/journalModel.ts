@@ -15,6 +15,7 @@ import { ZONE_IDS } from '../../core/contracts';
 import type { GuideContent } from '../../core/guide/nextStep';
 import { nextStepOf } from '../../core/guide/nextStep';
 import { evaluate } from '../../core/progress/conditions';
+import { compassWord, formatDistance } from '../../core/guide/compass';
 import { CHAPTER_DONE, VALLEY_LINES } from '../../data/endingLines';
 import { NPCS } from '../../data/npcs';
 import { RADIO_QUEST } from '../../data/quests';
@@ -119,6 +120,13 @@ export function formatPlaytime(seconds: number): string {
 const QUEST_ORDER: Readonly<Record<QuestStatus, number>> = { active: 0, available: 1, locked: 2, complete: 3 };
 
 export function formatJournal(s: GameState, content: JournalContent = {}): JournalModel {
+  // How far and which way a waiting errand's villager is, as the things to try below say it: critic round
+  // 143 read "Go and see Fen, in Pinewind Wood." with no distance beside rows that all had one.
+  const awayTo = (at: { x: number; z: number }): string => {
+    const dx = at.x - s.player.pos.x;
+    const dz = at.z - s.player.pos.z;
+    return `${formatDistance(Math.hypot(dx, dz))} ${compassWord(dx, dz)}`;
+  };
   const zones: JournalZone[] = ZONE_IDS.map((id) => ({
     id,
     name: ZONE_NAMES[id],
@@ -191,7 +199,7 @@ export function formatJournal(s: GameState, content: JournalContent = {}): Journ
                   ? `${who} had this one for the climb, and the climb is done.`
                   : first
                   ? `${q.blurb} ${who} will have this one after ${first}.`
-                  : `${q.blurb} Go and see ${who}${npc ? `, in ${ZONE_NAMES[npc.zone]}` : ''}.`,
+                  : `${q.blurb} Go and see ${who}${npc ? `, in ${ZONE_NAMES[npc.zone]}, ${awayTo(npc.pos)}` : ''}.`,
                 nextText: null,
                 epilogue: q.blurb,
                 trackable: false,
