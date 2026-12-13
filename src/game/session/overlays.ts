@@ -47,7 +47,9 @@ export function createOverlayRouter(d: OverlayDeps): OverlayRouter {
     toggleJournal(): void {
       if (busy() || talking()) return;
       if (!ui.journal.isOpen() && ui.menu.isOpen()) ui.menu.toggle();
-      ui.journal.toggle(state);
+      // It opens on the Quests page, as M opens on the map: it reopened on the page last left, and critics
+      // rounds 141, 146 and 148 pressed down and F on the map or the achievements, meaning the errands.
+      ui.journal.toggle(state, 'Quests');
     },
     /*
      * M opens the journal straight to the map. If the journal is already open on another page, M turns
