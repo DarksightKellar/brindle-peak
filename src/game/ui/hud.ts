@@ -279,6 +279,8 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
    */
   let offSide = 0;
   let wayBand = 0;
+  /** The goal line gives its own way (a hello does, straight at the villager); the story's line does not. */
+  let goalSaysWay = false;
   const errandWay = (at: Vec2 | null): string => {
     if (!at) return '';
     const rel = bearing(at.x - lastFrom.x, at.z - lastFrom.z, viewYaw);
@@ -352,6 +354,7 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
         const storyAway = storyMarked && pointed
           ? goalDistance ?? aroundAim(buildings, lastFrom, pointed)?.distance ?? Math.hypot(pointed.x - p.pos.x, pointed.z - p.pos.z)
           : null;
+        goalSaysWay = unmet !== null;
         const goal = unmet
           ? `${line.replace(/\.$/, '')}: ${formatDistance(away)}, ${viewWay(unmet.pos.x - p.pos.x, unmet.pos.z - p.pos.z, viewYaw)}.`
           : storyAway !== null && line !== ''
@@ -462,7 +465,7 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
       if (course) compass.update({ from: lastFrom, viewYaw, goal: course, side: null, feather: null, todo: [], errands: [] });
       else {
         const toTrail = goalDistance !== undefined && goalOff >= OFF_TRAIL ? goalOff : undefined;
-        compass.update({ from: lastFrom, viewYaw, goal: round?.aim ?? heldTarget, goalDistance: goalDistance ?? round?.distance, here: !held && atHand(pointed), toTrail, side, feather: feather.feather, todo, errands: errandMarks });
+        compass.update({ from: lastFrom, viewYaw, goal: round?.aim ?? heldTarget, goalDistance: goalDistance ?? round?.distance, here: !held && atHand(pointed), sayAhead: !goalSaysWay, toTrail, side, feather: feather.feather, todo, errands: errandMarks });
       }
       const offTrail = !course && goalDistance !== undefined && goalOff >= OFF_TRAIL;
       // Where the prompt up acts, so the arrow on the snow can stand down there (goalMarker.ts).

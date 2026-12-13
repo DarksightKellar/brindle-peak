@@ -95,6 +95,8 @@ export function createActivityRunner(d: ActivityRunnerDeps): ActivityRunner {
   let openingYaw: number | null = null;
   let openingLeft = 0;
   let resultLeft = 0;
+  /** The activity whose result card is up, so a press straight after it doesn't start it again. */
+  let shownFor: string | null = null;
   /** Where the last run ended, and Pip's live position (the host's), for RESULT_WALKED. */
   let endedAt: { x: number; z: number } | null = null;
   /** The run that just ended, if it can be gone again in place (`again`). */
@@ -131,6 +133,7 @@ export function createActivityRunner(d: ActivityRunnerDeps): ActivityRunner {
     if (line) {
       d.ui.activity.showResult(line);
       resultLeft = RESULT_HOLD;
+      shownFor = a.def.id;
     } else {
       d.ui.activity.hide();
     }
@@ -153,6 +156,9 @@ export function createActivityRunner(d: ActivityRunnerDeps): ActivityRunner {
       const host = d.hostFor(instance, emptyInput(d.cameraYaw()));
       // A finished build stays finished: pressing beside it must not knock it down and start again.
       if (!activityOffered(def, host.state)) return;
+      // Its result stays read for RESULT_SEEN seconds first: the toss throws on the same key that starts
+      // it, and critic round 144 pressed it again on the last hit, wiping the card and starting a new round.
+      if (shownFor === def.id && resultLeft > RESULT_HOLD - RESULT_SEEN) return;
       active = instance;
       firstRun = (host.state.counters[`activity:${def.id}`] ?? 0) === 0;
       active.start(host);

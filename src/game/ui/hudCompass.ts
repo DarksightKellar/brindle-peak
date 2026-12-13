@@ -38,6 +38,8 @@ export interface CompassView {
    * the word belonged to.
    */
   toTrail?: number;
+  /** Say "ahead" when the goal is ahead: only when the goal line above gives no way of its own to differ from. */
+  sayAhead?: boolean;
   /** The tracked errand's step, when it is not the goal: a smaller, dimmer diamond under the strip. */
   side: Point | null;
   /** A feather worth noticing: a feather glyph on the strip. */
@@ -216,7 +218,10 @@ export function createHudCompass(layer: HTMLElement): HudCompass {
       saidBehind = Math.abs(rel) > HALF + (saidBehind ? -BEHIND_GIVE : BEHIND_GIVE);
       const round = way > 0 ? 'right' : 'left';
       saidSide = !saidBehind && Math.abs(rel) > SIDE_SAY + (saidSide ? -BEHIND_GIVE / 2 : BEHIND_GIVE / 2);
-      const said = saidBehind ? ` · behind you, to your ${round}` : saidSide ? ` · on your ${rel > 0 ? 'right' : 'left'}` : '';
+      // And "ahead" when it is ahead, under a goal line with no way of its own: critic round 144 followed a
+      // bare "1167 u" for 800 u of the walk home and took it for no word at all. Under a hello, which says
+      // its own way straight at the villager while the mark leads round by the trail, it stays unsaid.
+      const said = saidBehind ? ` · behind you, to your ${round}` : saidSide ? ` · on your ${rel > 0 ? 'right' : 'left'}` : v.sayAhead ? ' · ahead' : '';
       const text = v.here
         ? 'here'
         : v.toTrail !== undefined
