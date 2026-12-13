@@ -185,8 +185,9 @@ describe('journal model', () => {
   it('keeps an offer Pip said "not now" to on the Quests page until it is taken (critic round 34)', () => {
     const s = filled();
     s.flags['declined:tuck-rope'] = true;
-    const row = formatJournal(s, { quests: QUESTS }).quests.find((q) => q.id === 'tuck-rope');
-    expect(row).toMatchObject({ title: 'The Good Rope', status: 'available', trackable: false });
+    // Followable from the page, as a thing to try is: F puts Bram on the compass (critic round 146).
+    const row = formatJournal(s, { quests: QUESTS }).quests.find((q) => q.id === 'see:tuck-rope');
+    expect(row).toMatchObject({ title: 'The Good Rope', status: 'available', trackable: true });
     expect(row?.stepText).toMatch(/^Bram asked\. Talk to Bram again to take it on, \d+ u [a-z]+\.$/);
     s.quests['tuck-rope'] = { status: 'active', step: 0 };
     expect(formatJournal(s, { quests: QUESTS }).quests.filter((q) => q.id === 'tuck-rope').map((q) => q.status)).toEqual(['active']);
@@ -198,12 +199,16 @@ describe('journal model', () => {
     const errands = QUESTS.filter((q) => q.main !== true);
     expect(formatJournal(s, { quests: QUESTS }).quests.some((q) => q.status === 'locked')).toBe(false);
     for (const q of QUESTS.filter((d) => d.main === true)) s.quests[q.id] = { status: 'complete', step: 0 };
-    const rows = formatJournal(s, { quests: QUESTS }).quests.filter((q) => errands.some((e) => e.id === q.id));
+    const bare = (id: string): string => id.replace(/^see:/, '');
+    const rows = formatJournal(s, { quests: QUESTS }).quests.filter((q) => errands.some((e) => e.id === bare(q.id)));
     expect(rows).toHaveLength(errands.length);
     const waiting = rows.filter((q) => q.status === 'locked');
     expect(waiting.length).toBeGreaterThan(0);
     // Each says what it's about, not only who and where (critic round 74), and how far and which way (143).
-    expect(waiting.find((q) => q.id === 'gus-ledger')?.stepText).toMatch(
+    // One waiting to be asked can be followed to its villager; one that comes after another can't yet.
+    expect(waiting.find((q) => q.id === 'see:gus-ledger')?.trackable).toBe(true);
+    expect(waiting.find((q) => q.id === 'orla-night-bake')?.trackable).toBe(false);
+    expect(waiting.find((q) => q.id === 'see:gus-ledger')?.stepText).toMatch(
       /^Gus sells bells, but he has never once heard the big one ring\. Go and see Gus, in Hollowpine Hamlet, \d+ u (north|south|east|west|northeast|northwest|southeast|southwest)\.$/,
     );
     expect(waiting.find((q) => q.id === 'orla-night-bake')?.stepText).toBe(

@@ -62,6 +62,20 @@ describe('the line under the goal', () => {
     expect(line.trackedId()).toBe('bundle');
   });
 
+  it('follows a villager whose errand is still waiting, and lets them go once it is taken on (critic round 146)', () => {
+    const s = fresh();
+    const line = createErrandLine(guide);
+    line.pick(s, { x: 0, z: 0 });
+    line.track(s, 'see:later'); // 'later' is Hollis's (the fixture's giver), not yet put to Pip
+    const step = line.pick(s, { x: 0, z: 0 });
+    expect(line.trackedId()).toBe('see:later');
+    expect(step?.stepText).toBe('Go and see Hollis, who has an errand to ask you about.');
+    expect(step?.target).not.toBeNull();
+    take(s, 'later'); // he asks, Pip says yes: the errand takes the line from the villager
+    line.pick(s, { x: 0, z: 0 });
+    expect(line.trackedId()).toBe('later');
+  });
+
   it('a followed thing to try picked again is let go (critic round 128)', () => {
     const s = fresh();
     const line = createErrandLine(guide);

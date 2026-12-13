@@ -23,7 +23,7 @@ import { formatNextStep, nextStepFor } from '../../core/guide/nextStep';
 import { goalTarget, unmetAfterStory } from '../../core/guide/goal';
 import { along, aroundAim, routeAim, type GuideBox } from '../../core/guide/route';
 import { formatDistance } from '../../core/guide/compass';
-import { errandLineFor, TRY, type ErrandLine } from './errandLine';
+import { errandLineFor, TRY, whim, type ErrandLine } from './errandLine';
 import { goalLine } from './hudText';
 import { bearing, createHudCompass } from './hudCompass';
 import { createHudStamina } from './hudStamina';
@@ -228,6 +228,8 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
 
   /** Pip chose a thing to try to follow from the journal, and the line is on it. */
   const followingTry = (): boolean => errands?.trackedId()?.startsWith(TRY) === true;
+  /** Or a villager whose errand waits to be asked (errandLine.ts SEE): either is a choice, not a job. */
+  const followingWhim = (): boolean => whim(errands?.trackedId() ?? '');
 
   const liveTarget = (): Vec2 | null => {
     if (held) return heldTarget;
@@ -238,7 +240,7 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
     // So does a thing to try followed from the journal (critic round 127: the Market Lamps, with the goal line
     // and the compass staying on Gus).
     const unmet =
-      guide && lastState && errandTarget && (Object.values(lastState.quests).some((q) => q.status === 'active') || followingTry())
+      guide && lastState && errandTarget && (Object.values(lastState.quests).some((q) => q.status === 'active') || followingWhim())
         ? unmetAfterStory(lastState, lastFrom, guide)
         : null;
     helloAt = unmet ? { x: unmet.pos.x, z: unmet.pos.z } : null;
@@ -413,7 +415,7 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
         const here = atHand(errandTarget);
         // A thing to try that Pip chose to follow says so: critic round 122 followed the Chimney Scramble, walked
         // home, and read "Next: Chimney Scramble … 876 u" there as a job the game still wanted done.
-        const following = errands?.trackedId()?.startsWith(TRY) === true;
+        const following = whim(errands?.trackedId() ?? '');
         // A step far back down the trail while the story still climbs it waits for the way home: it says so, and
         // not which way to turn for it or that the map can take Pip back, both of which sent Pip down mid-climb.
         const homeward = forTheWayHome();

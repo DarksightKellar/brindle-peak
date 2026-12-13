@@ -161,7 +161,8 @@ export function formatJournal(s: GameState, content: JournalContent = {}): Journ
           const npc = NPCS.find((n) => n.id === q.giver);
           const who = npc?.name ?? q.giver;
           return {
-            id: q.id,
+            // Followable, as a thing to try is (errandLine.ts SEE): F puts the villager on the compass.
+            id: npc ? `see:${q.id}` : q.id,
             title: q.title,
             status: 'available' as const,
             step: 0,
@@ -170,7 +171,7 @@ export function formatJournal(s: GameState, content: JournalContent = {}): Journ
             stepText: `${who} asked. Talk to ${who} again to take it on${npc ? `, ${awayTo(npc.pos)}` : ''}.`,
             nextText: null,
             epilogue: q.blurb,
-            trackable: false,
+            trackable: npc !== undefined,
             main: false,
           };
         }),
@@ -190,8 +191,9 @@ export function formatJournal(s: GameState, content: JournalContent = {}): Journ
               const first = after && after.kind === 'quest' ? content.quests?.find((d) => d.id === after.id)?.title : undefined;
               // Something only the climb carried (Bram's rope went up with the batteries): no hello finds it now.
               const gone = (q.requires ?? []).some((c) => c.kind !== 'quest' && !evaluate(c, s));
+              const followable = npc !== undefined && !gone && !first;
               return {
-                id: q.id,
+                id: followable ? `see:${q.id}` : q.id,
                 title: q.title,
                 status: 'locked' as const,
                 step: 0,
@@ -204,7 +206,7 @@ export function formatJournal(s: GameState, content: JournalContent = {}): Journ
                   : `${q.blurb} Go and see ${who}${npc ? `, in ${ZONE_NAMES[npc.zone]}, ${awayTo(npc.pos)}` : ''}.`,
                 nextText: null,
                 epilogue: q.blurb,
-                trackable: false,
+                trackable: followable,
                 main: false,
               };
             }),

@@ -35,6 +35,8 @@ import type { GameState, Vec2 } from '../../core/contracts';
 import type { GuideContent, GuideStep } from '../../core/guide/nextStep';
 import { nextStepFor, nextStepOf, place, worthShowing } from '../../core/guide/nextStep';
 import { ACTIVITIES } from '../../data/activities';
+import { NPCS } from '../../data/npcs';
+import { evaluate } from '../../core/progress/conditions';
 
 /** The save flag that remembers the player's pick: `track:<questId>`. At most one is set. */
 const PIN = 'track:';
@@ -45,6 +47,25 @@ const STORY = '@story';
  * "High Tarn, 36 u west" on the Quests page and had nothing to follow it by.
  */
 export const TRY = 'try:';
+
+/**
+ * A villager with an errand nobody has put to Pip yet, followed from the journal, `see:<questId>`: critic
+ * round 146 read "Ilsa, 52 u southeast" on a waiting row it couldn't follow and walked past her looking.
+ */
+export const SEE = 'see:';
+
+/** A pick that is a whim, let go once done (a thing tried, a villager met), not an errand promised. */
+export const whim = (id: string): boolean => id.startsWith(TRY) || id.startsWith(SEE);
+
+/** The villager a `see:` pick names, while their errand is still waiting to be offered. */
+function seeOf(id: string, s: GameState, guide: GuideContent): { title: string; npc: (typeof NPCS)[number] } | null {
+  if (!id.startsWith(SEE)) return null;
+  const def = guide.quests.find((q) => q.id === id.slice(SEE.length));
+  if (!def || def.main === true || s.quests[def.id] !== undefined) return null;
+  if (!(def.requires ?? []).every((c) => evaluate(c, s))) return null;
+  const npc = NPCS.find((n) => n.id === def.giver);
+  return npc ? { title: def.title, npc } : null;
+}
 
 /** The activity a `try:` pick names, while Pip has not done it yet. */
 function tryOf(id: string, s: GameState): (typeof ACTIVITIES)[number] | null {
@@ -132,6 +153,7 @@ export function createErrandLine(guide: GuideContent): ErrandLine {
 
   const live = (id: string, s: GameState): boolean => {
     if (id.startsWith(TRY)) return tryOf(id, s) !== null;
+    if (id.startsWith(SEE)) return seeOf(id, s, guide) !== null;
     const def = guide.quests.find((q) => q.id === id);
     return def !== undefined && def.main !== true && nextStepOf(def, s) !== null;
   };
@@ -142,7 +164,11 @@ export function createErrandLine(guide: GuideContent): ErrandLine {
       const what = act.what ? `: ${act.what.charAt(0).toUpperCase()}${act.what.slice(1)}` : '';
       return { kind: 'quest', questId: id, questTitle: act.name, stepIndex: 0, stepText: `${act.name}${what}.`, ...place(from, act).placed };
     }
-    if (id.startsWith(TRY)) return null;
+    const see = seeOf(id, s, guide);
+    if (see) {
+      return { kind: 'quest', questId: id, questTitle: see.title, stepIndex: 0, stepText: `Go and see ${see.npc.name}, who has an errand to ask you about.`, ...place(from, see.npc).placed };
+    }
+    if (whim(id)) return null;
     const def = guide.quests.find((q) => q.id === id);
     if (!def || !nextStepOf(def, s)) return null;
     let only = single.get(id);
@@ -185,7 +211,7 @@ export function createErrandLine(guide: GuideContent): ErrandLine {
         }
       }
       // A followed thing to try is let go once it has been done.
-      if (tracked !== null && tracked.startsWith(TRY) && !live(tracked, s)) {
+      if (tracked !== null && whim(tracked) && !live(tracked, s)) {
         tracked = null;
         if (pinned) unpin(s);
         pinned = false;
@@ -222,7 +248,7 @@ export function createErrandLine(guide: GuideContent): ErrandLine {
         // But an errand just said yes to takes the line from a followed thing to try: critic round 106
         // followed the Thermal Descent once, took on eight errands after it, and read "Next: Thermal
         // Descent, 1000 u" for the rest of the run. A thing to try is a whim; an errand is a promise.
-        const overTry = handed && pinned && tracked !== null && tracked.startsWith(TRY);
+        const overTry = handed && pinned && tracked !== null && whim(tracked);
         if (chosen && (!pinned || overTry) && !story && (!further || overTry)) {
           if (overTry) {
             unpin(s);
@@ -286,7 +312,7 @@ export function createErrandLine(guide: GuideContent): ErrandLine {
         pinned = false;
         // A thing to try let go is let go: unpinned, it stayed the one followed, and critic round 128 pressed
         // F on its row, saw nothing change and had to follow another to be rid of it.
-        if (id.startsWith(TRY)) tracked = null;
+        if (whim(id)) tracked = null;
         return;
       }
       s.flags[`${PIN}${id}`] = true;
