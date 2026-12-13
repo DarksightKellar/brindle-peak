@@ -21,6 +21,8 @@ export interface SlideCourse {
   readonly halfWidth: number;
   /** One lateral offset per ring (+ is to the rider's right); rings are spaced evenly down the run. */
   readonly rings: readonly number[];
+  /** Said after the result when the run ends a long walk from where it began, as a race's card does. */
+  readonly after?: string;
 }
 
 export const SLIDE_COURSES: Readonly<Record<string, SlideCourse>> = {
@@ -43,6 +45,9 @@ export const SLIDE_COURSES: Readonly<Record<string, SlideCourse>> = {
       { x: -6, z: 194 },
     ],
     rings: [2.2, -2.4, 2.6, -2.2, 2.4, -2.6, 2.2, -2.4, 2.6, -2.2, 2.4, -2.4],
+    // It ends out on the flat, about 120 u below its post: critic round 140 finished there with nothing
+    // saying the walk back to Ivy and the springs was a long one, or which way it went.
+    after: 'Kettle Springs and the slide are back up the hill to the north, about 120 u.',
   },
   /*
    * The Frozen Reach is a lake: the old post stood on the ice and the "hill" was a 110 u push across

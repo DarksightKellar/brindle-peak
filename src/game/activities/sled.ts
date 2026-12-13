@@ -267,7 +267,8 @@ export class SledActivity implements ActivityInstance {
     const got = this.rings.filter((r) => r.got).length;
     const best = VILLAGER_BESTS[this.def.id];
     const par = best ? WORDS.parAfter(best, this.finishedAt, got) : '';
-    return WORDS.sledResult(this.finishedAt, got, this.rings.length, this.isPersonalBest && this.bestBefore !== null, par);
+    const said = WORDS.sledResult(this.finishedAt, got, this.rings.length, this.isPersonalBest && this.bestBefore !== null, par);
+    return this.course?.after ? `${said}${said.endsWith('.') ? '' : '.'} ${this.course.after}` : said;
   }
 
   isComplete(): boolean {
