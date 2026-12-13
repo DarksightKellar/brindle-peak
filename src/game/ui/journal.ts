@@ -185,8 +185,12 @@ export function createJournal(root: HTMLElement, content: JournalContent = {}): 
   const paint = (s: GameState): void => {
     state = s;
     const m = formatJournal(s, src);
-    // The things to try come after the errands, as the page lists them: interact follows either.
-    pickable = [...m.quests.filter((q) => q.trackable).map((q) => q.id), ...tryIds(ACTIVITIES, s, errands?.trackedId() ?? null)];
+    // In the page's order (journalTabs.ts questsHTML): the errands under way or on offer, the things to try,
+    // then the errands still waiting. Critic round 147 pressed down from The Bundle and went straight to the
+    // waiting list: those had joined the errands ahead of the things to try, and none of those could be reached.
+    const rowsOf = (...status: readonly string[]): string[] =>
+      m.quests.filter((q) => q.trackable && status.includes(q.status)).map((q) => q.id);
+    pickable = [...rowsOf('active', 'available'), ...tryIds(ACTIVITIES, s, errands?.trackedId() ?? null), ...rowsOf('locked')];
     if (cursor === null || !pickable.includes(cursor)) {
       const tracked = errands?.trackedId() ?? null;
       cursor = tracked !== null && pickable.includes(tracked) ? tracked : pickable[0] ?? null;

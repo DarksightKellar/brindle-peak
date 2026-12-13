@@ -46,7 +46,8 @@ export const WORDS = {
   // "Your fastest yet" only beats an earlier run (critic round 8 was praised for a first run with one
   // ring), and a run that missed most rings says where they are instead.
   sledResult: (seconds: number, got: number, total: number, best: boolean, par = ''): string =>
-    `Down in ${clock(seconds)} · ${got} of ${total} rings${par}${best ? ' · your fastest yet' : ''}`
+    // "through … of the": critic round 147 read "6 of 12 rings" as the run stopping after six.
+    `Down in ${clock(seconds)} · through ${got} of the ${total} rings${par}${best ? ' · your fastest yet' : ''}`
     + (got * 2 < total ? `${!best && par.endsWith('!') ? '' : '.'} The rings sit on the fast line: steer through them.` : ''),
   // Race results and the hoop readout
   // Critic round 9 found the finish a bare line of text: it now says how the run stands against the last.

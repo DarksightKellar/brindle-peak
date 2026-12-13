@@ -439,6 +439,8 @@ export function createHud(root: HTMLElement, guide?: GuideContent): Hud {
         // Tamsin … 42 u, on your left" over "Next: … 450 u, ahead", two ways and two numbers at once, with the
         // strip's number the second's. The hello's way and number come back once nothing is under it.
         const shownGoal = unmet && errandText !== '' ? line : goal;
+        // A hello kept to its name gives no way, so the chip may say "ahead" under it (critic round 147).
+        goalSaysWay = unmet !== null && shownGoal === goal;
         if (shownGoal !== lastGoal) {
           lastGoal = shownGoal;
           goalEl.textContent = shownGoal;
