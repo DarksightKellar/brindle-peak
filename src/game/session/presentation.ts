@@ -154,9 +154,14 @@ export function createPresentation(uiRoot: HTMLElement, audio: AudioKit, heightA
     zone: (id) => ZONE_NAMES[id as keyof typeof ZONE_NAMES] ?? id,
     quest: (id) => QUESTS.find((q) => q.id === id)?.title ?? id,
     // An errand says it is one: a bare title read like a place name, and errands started unnoticed.
+    // And it says its first step under the title: one whose step is further off than the errand being
+    // followed doesn't take the goal line, and critic round 142 said yes to Pell's letter and couldn't
+    // tell it had been taken on, or where it went.
     questStarted: (id) => {
       const def = QUESTS.find((q) => q.id === id);
-      return def?.main === true ? def.title : `New errand: ${def?.title ?? id}`;
+      if (def?.main === true) return def.title;
+      const first = def?.steps[0]?.text;
+      return `New errand: ${def?.title ?? id}${first ? ` — ${first}` : ''}`;
     },
     achievement: (id) => ACHIEVEMENTS.find((a) => a.id === id)?.name ?? id,
   };
