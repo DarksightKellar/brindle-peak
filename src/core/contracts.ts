@@ -449,7 +449,7 @@ export interface NpcDef {
   wear?: readonly NpcWear[];
 }
 
-export type NpcWear = 'apron' | 'neck-bell' | 'flat-cap';
+export type NpcWear = 'apron' | 'neck-bell' | 'flat-cap' | 'captain-cap' | 'bobble-hat' | 'baker-hat' | 'post-bag' | 'rope-coil' | 'earmuffs';
 
 export interface AchievementDef {
   id: string;

@@ -139,11 +139,11 @@ interface Building {
  * door the frost has taken to grey-blue; and the green door Ivy sees as blue at dusk from the springs.
  */
 const HAMLET: readonly Building[] = [
-  { dx: -13, dz: -3, w: 5.2, d: 4.2, h: 2.7, wall: 'WOOD_LT', windows: 1, look: { door: 'SKY_LOW' } },
-  { dx: 12, dz: -6, w: 4.2, d: 3.8, h: 2.5, wall: 'WOOD_MID', windows: 1 },
-  { dx: 9, dz: 12, w: 3.8, d: 3.4, h: 2.3, wall: 'WOOD_DK', windows: 1, look: { door: 'PINE_HI' } },
-  { dx: -10, dz: 12, w: 4.4, d: 3.6, h: 2.4, wall: 'WOOD_MID', windows: 1, look: { door: 'ICE_DEEP', trim: 'SNOW_LT', step: 'SNOW_HI' } },
-  { dx: -1, dz: -14, w: 7, d: 5.2, h: 3.2, wall: 'WOOD_DK', windows: 2 },
+  { dx: -13, dz: -3, w: 5.2, d: 4.2, h: 2.7, wall: 'WOOD_LT', windows: 1, look: { door: 'SKY_LOW', chimney: true } },
+  { dx: 12, dz: -6, w: 4.2, d: 3.8, h: 2.5, wall: 'WOOD_MID', windows: 1, look: { sign: 'letter' } },
+  { dx: 9, dz: 12, w: 3.8, d: 3.4, h: 2.3, wall: 'WOOD_DK', windows: 1, look: { door: 'PINE_HI', sign: 'bell', awning: true } },
+  { dx: -10, dz: 12, w: 4.4, d: 3.6, h: 2.4, wall: 'WOOD_MID', windows: 1, look: { door: 'ICE_DEEP', trim: 'SNOW_LT', step: 'SNOW_HI', sign: 'loaf', chimney: true } },
+  { dx: -1, dz: -14, w: 7, d: 5.2, h: 3.2, wall: 'WOOD_DK', windows: 2, look: { chimney: true } },
 ];
 
 /** Where each hamlet house stands in the world (for the stoves you can hear, audio/ambience.ts). */

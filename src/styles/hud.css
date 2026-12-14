@@ -120,7 +120,9 @@
    post and the line called the activity under way "nearby", and errands talked over every round.
    Not its result: that stays ten seconds, and critic round 48 finished the dam with the next step of the
    same errand ("Get Corm…") gone from under the goal, and thought it dropped. */
-#ui:has(.ui-activity:not([hidden]):not(.is-result)) .ui-hud__next { visibility: hidden; }
+/* While an activity plays, the screen is the activity's: the goal line goes too, and the compass stays only
+   because a race points it at its next gate (critics rounds 158 to 161: the goal over the Otter Slide's rings). */
+#ui:has(.ui-activity:not([hidden]):not(.is-result)) :is(.ui-hud__next, .ui-hud__goal) { visibility: hidden; }
 /* Beside the result card it keeps clear of it, and drops the line about a thing nearby: critics rounds 154 and
    155 read the Otter Slide's card lying over the end of "Next: … the map can take you back". The card sits
    316 px in from the right edge (ui.css .ui-activity), so the centred line stays inside twice that. */

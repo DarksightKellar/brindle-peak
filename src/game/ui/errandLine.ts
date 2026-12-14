@@ -21,7 +21,10 @@
  *    with someone a few steps away, the line names that talk for now, then goes back. The followed
  *    errand does not change. Critic round 45 was sent 636 u back to Nana while Gus, 28 u behind, only
  *    wanted to hear that his bell carried.
- *  - No other errand is ever named over the tracked one. The others wait in the journal.
+ *  - Unless the player picked it, a followed errand FAR_OFF or more away gives the line up for good to one
+ *    whose step is close at hand (NEAR_TAKE). Critics rounds 158 to 161 read "Next:" pointing 600 u across
+ *    the valley while another errand waited a short walk away.
+ *  - Otherwise no other errand is named over the tracked one. The others wait in the journal.
  *
  * The earlier complaint still holds (six "go to X" lines read as homework), so it is one line for one
  * errand. With no errand live at all, unexplored ground is named only when it is near (core/guide/
@@ -82,6 +85,8 @@ const FAR_OFF = 300;
  */
 const WORD_NEAR = 20;
 const WORD_KEEP = 30;
+/** An errand's step this near takes the line from a followed one FAR_OFF or more away, unless that was picked. */
+const NEAR_TAKE = 120;
 
 export interface ErrandLine {
   /** The step to print, or null for no line. Moves the tracking on; call once a frame. */
@@ -274,6 +279,13 @@ export function createErrandLine(guide: GuideContent): ErrandLine {
       }
       const nearest = nextStepFor(s, from, guide, 'side');
       if (tracked === null && nearest?.kind === 'quest') tracked = nearest.questId;
+      // Far off and not the player's pick, with another errand's step close at hand: take that one up instead.
+      // Critics rounds 158 to 161 read "Next:" pointing 600 u across the valley at one errand while another
+      // waited a short walk away. It moves for good (no flicker back), and never off a pick.
+      if (!pinned && tracked !== null && nearest?.kind === 'quest' && nearest.questId !== tracked && nearest.distance !== null) {
+        const far = stepOf(tracked, s, from)?.distance ?? null;
+        if (far !== null && far >= FAR_OFF && nearest.distance <= NEAR_TAKE && nearest.distance < far * 0.2) tracked = nearest.questId;
+      }
       if (was !== null && tracked !== null && tracked !== was) {
         switchedTo = guide.quests.find((q) => q.id === tracked)?.title ?? null;
       }

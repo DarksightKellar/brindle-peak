@@ -102,7 +102,7 @@ describe('the line under the goal', () => {
     expect(Object.keys(s.flags).some((k) => k.startsWith('track:'))).toBe(false);
   });
 
-  it('a talk a few steps away stands in for a far errand, then the line goes back (critic round 45)', () => {
+  it('an errand close at hand takes the line from a far one, but never from a pick (critic rounds 45, 161)', () => {
     const far: GuideContent = {
       ...guide,
       quests: [
@@ -120,11 +120,11 @@ describe('the line under the goal', () => {
     expect(line.pick(s, { x: -590, z: 0 })?.questId).toBe('letter');
     expect(line.pick(s, { x: 200, z: 0 })?.questId).toBe('letter');
     expect(line.onTheWay()).toBeNull();
-    expect(line.pick(s, { x: 0, z: 0 })?.questId).toBe('bell'); // Gus 15 u off, Nana 600: a word on the way
-    expect(line.onTheWay()).toBe("Gus's Bell");
-    expect(line.trackedId()).toBe('letter');
-    expect(line.pick(s, { x: -10, z: 0 })?.questId).toBe('bell'); // 25 u: held, no flicker at the edge
-    expect(line.pick(s, { x: -40, z: 0 })?.questId).toBe('letter'); // walked on past it
+    // Gus 15 u off, Nana 600: the nearer errand takes the line for good (critics rounds 158 to 161 were
+    // pointed across the valley with an errand a short walk away), so walking on past keeps it.
+    expect(line.pick(s, { x: 0, z: 0 })?.questId).toBe('bell');
+    expect(line.trackedId()).toBe('bell');
+    expect(line.pick(s, { x: -40, z: 0 })?.questId).toBe('bell');
     line.track(s, 'letter'); // a picked errand is never stood in for
     expect(line.pick(s, { x: 0, z: 0 })?.questId).toBe('letter');
   });

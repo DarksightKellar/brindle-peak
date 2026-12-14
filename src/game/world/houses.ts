@@ -12,6 +12,7 @@
  *    own door colour (landmarks.ts says which house wears what).
  */
 
+import * as THREE from 'three';
 import type { PaletteKey } from '../../core/palette';
 import { GEO, GeoBuilder, propMatrix } from './geoBuilder';
 
@@ -24,6 +25,12 @@ export interface HouseLook {
   sideWindows?: boolean;
   /** A doorstep, and what lies on it. */
   step?: PaletteKey;
+  /** A stone chimney with smoke standing off it: a stove lit inside. */
+  chimney?: boolean;
+  /** What the house is, hung on a sign by the door: a loaf for the bakery, a letter for the post. */
+  sign?: 'loaf' | 'letter' | 'bell';
+  /** A striped awning over the front windows, for a shop. */
+  awning?: boolean;
 }
 
 /** The board line a wall colour wears: a step darker in the same family. */
@@ -92,4 +99,51 @@ export function house(b: GeoBuilder, w: number, d: number, h: number, wall: Pale
   }
   if (look.sideWindows) for (const sx of [-1, 1]) pane(b, sx * (w / 2 + 0.02), -d * 0.12, sx, 0, trim);
   b.add(GEO.box, propMatrix(0, yr + 0.2, 0, 0.24, 0.16, d + 0.7), 'WOOD_DK', 'SNOW_HI', 0.5);
+  trade(b, w, d, h, yr, look);
 }
+
+/**
+ * What a house is for, said in things on it rather than words: critics rounds 156 to 161 saw the hamlet
+ * as "a few orange sheds", the bakery and the post office no different from a shed.
+ */
+function trade(b: GeoBuilder, w: number, d: number, h: number, yr: number, look: HouseLook): void {
+  if (look.chimney) {
+    // On the back slope, dark brick, capped with snow, standing a little clear of the ridge; smoke in
+    // three soft grey puffs, growing and drifting off downwind.
+    const cx = -w * 0.22, cz = -d * 0.18;
+    const base = h + (yr - h) * (1 - Math.abs(cx) / (w / 2 + 0.32)) - 0.3;
+    b.box(cx, base, cz, 0.5, yr - base + 0.35, 0.5, 'BARK', 'SNOW_LT');
+    const top = yr + 0.35;
+    for (let i = 0; i < 3; i++) {
+      const s = 0.28 + i * 0.14;
+      b.add(GEO.octa, propMatrix(cx + 0.35 + i * 0.55, top + 0.45 + i * 0.5, cz - 0.15 * i, s, s * 0.7, s), 'ROCK_LT');
+    }
+  }
+  if (look.awning) {
+    // Red and cream stripes, sloping out over the windows.
+    const n = 7, run = w * 0.9;
+    for (let i = 0; i < n; i++) {
+      const x = -run / 2 + (run * (i + 0.5)) / n;
+      b.add(GEO.box, new THREE.Matrix4().compose(new THREE.Vector3(x, h - 0.35, d / 2 + 0.45), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.5, 0, 0)), new THREE.Vector3(run / n + 0.01, 0.06, 1)), i % 2 ? 'SNOW_HI' : 'PIP_SCARF');
+    }
+  }
+  if (look.sign) {
+    // A board hung off a bracket beside the door, its picture lit so it reads at dusk.
+    // Big enough to read from the square: critic round 159 could not tell the bakery from a house.
+    const sx = w * 0.16 - 1.15, sy = 1.9, sz = d / 2 + 0.6;
+    b.box(sx + 0.4, sy + 0.95, sz - 0.3, 0.1, 0.1, 0.7, 'WOOD_DK');
+    b.box(sx, sy - 0.05, sz, 1.2, 0.9, 0.1, 'WOOD_LT');
+    b.glow();
+    if (look.sign === 'loaf') {
+      b.add(GEO.octa, propMatrix(sx, sy + 0.4, sz + 0.08, 0.48, 0.26, 0.08), 'AMBER');
+    } else if (look.sign === 'letter') {
+      b.box(sx, sy + 0.12, sz + 0.06, 0.8, 0.52, 0.02, 'SNOW_HI');
+      b.add(GEO.octa, propMatrix(sx, sy + 0.46, sz + 0.08, 0.4, 0.17, 0.02), 'PIP_SCARF');
+    } else {
+      b.add(BELL_ICON, propMatrix(sx, sy + 0.08, sz + 0.08, 0.55, 0.55, 0.25), 'AMBER');
+    }
+    b.glow(false);
+  }
+}
+
+const BELL_ICON = new THREE.ConeGeometry(0.5, 0.9, 6).translate(0, 0.45, 0);

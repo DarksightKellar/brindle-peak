@@ -19,17 +19,17 @@ export const NPCS: readonly NpcDef[] = [
 
   // ---- Pinewind Wood (4) ---------------------------------------------------
   { id: 'wren', name: 'Wren', species: 'snow bunting', zone: 'pinewind', pos: { x: -252, z: 148 }, yaw: 1.4, idle: 'wren-idle', body: '#efece4', accent: '#b98a55', radius: 4 },
-  { id: 'tamsin', name: 'Tamsin', species: 'marten', zone: 'pinewind', pos: { x: -220, z: 124 }, yaw: -0.6, idle: 'tamsin-idle', body: '#6b4a33', accent: '#c99a63', radius: 4 },
+  { id: 'tamsin', name: 'Tamsin', species: 'marten', zone: 'pinewind', pos: { x: -220, z: 124 }, yaw: -0.6, idle: 'tamsin-idle', body: '#6b4a33', accent: '#c99a63', radius: 4, wear: ['bobble-hat'] },
   { id: 'fen', name: 'Fen', species: 'owl', zone: 'pinewind', pos: { x: -268, z: 84 }, yaw: 0.3, idle: 'fen-idle', body: '#8a8172', accent: '#d8c9a8', radius: 4 },
   { id: 'ilsa', name: 'Ilsa', species: 'fox', zone: 'pinewind', pos: { x: -190, z: 166 }, yaw: 2.1, idle: 'ilsa-idle', body: '#b4592f', accent: '#f0e2d0', radius: 4 },
 
   // ---- The Frozen Reach (2) ------------------------------------------------
-  { id: 'skiff', name: 'Skiff', species: 'otter', zone: 'reach', pos: { x: 61, z: 292.5 }, yaw: -2.4, idle: 'skiff-idle', body: '#5c4a3c', accent: '#d9c3a8', radius: 4 },
-  { id: 'margit', name: 'Margit', species: 'raven', zone: 'reach', pos: { x: 98, z: 342 }, yaw: 0.5, idle: 'margit-idle', body: '#2b2b33', accent: '#6c7a86', radius: 4 },
+  { id: 'skiff', name: 'Skiff', species: 'otter', zone: 'reach', pos: { x: 61, z: 292.5 }, yaw: -2.4, idle: 'skiff-idle', body: '#5c4a3c', accent: '#d9c3a8', radius: 4, wear: ['captain-cap'] },
+  { id: 'margit', name: 'Margit', species: 'raven', zone: 'reach', pos: { x: 98, z: 342 }, yaw: 0.5, idle: 'margit-idle', body: '#2b2b33', accent: '#6c7a86', radius: 4, wear: ['earmuffs'] },
 
   // ---- Hollowpine Hamlet (3) ----------------------------------------------
-  { id: 'orla', name: 'Orla', species: 'deer mouse', zone: 'hamlet', pos: { x: 238, z: 136.4 }, yaw: 3.1, idle: 'orla-idle', body: '#a08a72', accent: '#e6d8c2', radius: 4 },
-  { id: 'pell', name: 'Pell', species: 'fox', zone: 'hamlet', pos: { x: 262, z: 110 }, yaw: -0.4, idle: 'pell-idle', body: '#b86a3a', accent: '#f2e6d6', radius: 4 },
+  { id: 'orla', name: 'Orla', species: 'deer mouse', zone: 'hamlet', pos: { x: 238, z: 136.4 }, yaw: 3.1, idle: 'orla-idle', body: '#a08a72', accent: '#e6d8c2', radius: 4, wear: ['baker-hat'] },
+  { id: 'pell', name: 'Pell', species: 'fox', zone: 'hamlet', pos: { x: 262, z: 110 }, yaw: -0.4, idle: 'pell-idle', body: '#b86a3a', accent: '#f2e6d6', radius: 4, wear: ['post-bag'] },
   { id: 'gus', name: 'Gus', species: 'red squirrel', zone: 'hamlet', pos: { x: 272, z: 134 }, yaw: 2.8, idle: 'gus-idle', body: '#9c4f2a', accent: '#edd2ae', radius: 4, wear: ['apron', 'neck-bell'] },
 
   // ---- Kettle Springs (3) --------------------------------------------------
@@ -39,7 +39,7 @@ export const NPCS: readonly NpcDef[] = [
 
   // ---- Windscar Ridge (2) --------------------------------------------------
   // Tuck stands at the west head of his bridge over the gully (world/tuckBridge.ts), looking across it.
-  { id: 'tuck', name: 'Tuck', species: 'marten', zone: 'ridge', pos: { x: 152.9, z: -228.4 }, yaw: 1.75, idle: 'tuck-idle', body: '#63452f', accent: '#c49a68', radius: 4 },
+  { id: 'tuck', name: 'Tuck', species: 'marten', zone: 'ridge', pos: { x: 152.9, z: -228.4 }, yaw: 1.75, idle: 'tuck-idle', body: '#63452f', accent: '#c49a68', radius: 4, wear: ['rope-coil'] },
   { id: 'sable', name: 'Sable', species: 'fox', zone: 'ridge', pos: { x: 286, z: -152 }, yaw: -1.4, idle: 'sable-idle', body: '#a85831', accent: '#f0e0cc', radius: 4 },
 
   // ---- Brindle Peak approach (1) -------------------------------------------
