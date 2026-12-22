@@ -211,8 +211,9 @@ export const WORDS = {
   /** Off the edge on the ice, large in the middle of the view. */
   cueSkate: (side: 'left' | 'right'): string => `Tipping ${side}!`,
   skateSteady: 'Steady',
-  /** Pip rode out a wobble that would have been a fall; `left` more of those before one is. */
-  skateCaught: (left: number): string => `Whoa, caught it${left === 0 ? '. Next one is a fall' : ''}`,
+  /** Pip rode out a wobble that would have been a fall; `left` more of those before one is. The last says how
+   * not to fall (critic round 162 read "Next one is a fall" and asked whether it could be helped). */
+  skateCaught: (left: number): string => `Whoa, caught it${left === 0 ? ". Lean the other way when it tips again, or you'll go down" : ''}`,
   // Kite readouts and result
   kiteLow: 'Keep it in the rising snow',
   // Out of the lift: which way it is. No key named (the director's call, round 47).

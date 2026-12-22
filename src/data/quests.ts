@@ -101,7 +101,7 @@ export const QUESTS: readonly QuestDef[] = [
       // before Fen's tip, so the step was already done and the mitten never came up.
       // It says what the cast is for: critic round 129 had fished this pool before Fen's tip and took a second
       // go for the same step done twice.
-      s('creek', "Fish the Creek Pool below the split pine in Pinewind Wood. Hollis's mitten blew into it, and a cast will bring it up.", { kind: 'activity', id: 'pinewind-creek-fish' }, { fresh: true }),
+      s('creek', "Fish the Creek Pool in Pinewind Wood. Hollis's mitten blew in, and a cast will bring it up.", { kind: 'activity', id: 'pinewind-creek-fish' }, { fresh: true }),
       talk('tell', 'Take the mitten back to Hollis.', 'hollis', 'hollis-done'),
     ], { item: 'mitten', bells: 12 }),
 
@@ -151,7 +151,7 @@ export const QUESTS: readonly QuestDef[] = [
     { offer: 'margit-root', waiting: 'margit-wait', still: 'margit-still' }, [
       // Fresh: Margit records what she watched being caught, so a fish from before she was counting is not hers.
       // Says that a catch from before counts for nothing: critic round 135 had fished the hole minutes before.
-      s('hole', 'Fish the ice hole in the Frozen Reach while Margit counts. She only records what she sees caught, so a fish from before goes uncounted.', { kind: 'activity', id: 'reach-ice-fish' }, { fresh: true }),
+      s('hole', 'Fish the ice hole in the Frozen Reach while Margit watches. She only counts what she sees.', { kind: 'activity', id: 'reach-ice-fish' }, { fresh: true }),
       talk('skiff', 'Ask Skiff where the pike sit.', 'skiff', 'skiff-pike'),
       talk('report', 'Tell Margit what you caught, and where the pike sit.', 'margit', 'margit-done'),
     ], { item: 'bait', bells: 10 }),

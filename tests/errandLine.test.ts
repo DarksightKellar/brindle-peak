@@ -129,6 +129,36 @@ describe('the line under the goal', () => {
     expect(line.pick(s, { x: 0, z: 0 })?.questId).toBe('letter');
   });
 
+  it('an errand said yes to close at hand takes the line from a far pick (critic round 162)', () => {
+    const near: GuideContent = {
+      ...guide,
+      quests: [
+        questDef({ id: 'bundle', title: 'The Bundle', steps: [step({ kind: 'talked', id: 'ilsa' })] }),
+        questDef({ id: 'dam', title: 'Forty-One Degrees', steps: [step({ kind: 'talked', id: 'ivy' })] }),
+        questDef({ id: 'far', title: 'Far Away', steps: [step({ kind: 'talked', id: 'nana' })] }),
+      ],
+      npcs: [
+        { id: 'ilsa', zone: 'pinewind', pos: { x: -180, z: 0 } },
+        { id: 'ivy', zone: 'kettles', pos: { x: 11, z: 0 } },
+        { id: 'nana', zone: 'hearth', pos: { x: -600, z: 0 } },
+      ],
+    };
+    const s = fresh();
+    const line = createErrandLine(near);
+    line.pick(s, { x: 0, z: 0 });
+    take(s, 'bundle');
+    line.pick(s, { x: 0, z: 0 });
+    line.track(s, 'bundle');
+    expect(line.trackedId()).toBe('bundle');
+    take(s, 'dam'); // Ivy 11 u off, the picked bundle 180 u
+    expect(line.pick(s, { x: 0, z: 0 })?.questId).toBe('dam');
+    expect(line.switched()).toBe('Forty-One Degrees');
+    // One said yes to far off still leaves the pick alone.
+    line.track(s, 'bundle');
+    take(s, 'far');
+    expect(line.pick(s, { x: 0, z: 0 })?.questId).toBe('bundle');
+  });
+
   it('picking the story clears the errand line until an errand is picked or taken on', () => {
     const s = fresh();
     const line = createErrandLine(guide);

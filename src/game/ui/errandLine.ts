@@ -263,8 +263,14 @@ export function createErrandLine(guide: GuideContent): ErrandLine {
         // followed the Thermal Descent once, took on eight errands after it, and read "Next: Thermal
         // Descent, 1000 u" for the rest of the run. A thing to try is a whim; an errand is a promise.
         const overTry = handed && pinned && tracked !== null && whim(tracked);
-        if (chosen && (!pinned || overTry) && !story && (!further || overTry)) {
-          if (overTry) {
+        // And one said yes to close at hand takes the line from a far pick: critic round 162 took on Ivy's
+        // dam 11 u from it and read "Tell Ilsa… 181 u" under the goal, because Ilsa's errand was followed.
+        // Saying yes to someone standing there is the newer choice; the journal still has the pick.
+        const handedHere = handed ? stepOf(def.id, s, from)?.distance ?? null : null;
+        const pickAway = pinned && tracked !== null && tracked !== def.id ? stepOf(tracked, s, from)?.distance ?? null : null;
+        const overFarPick = handedHere !== null && pickAway !== null && handedHere <= NEAR_TAKE && handedHere < pickAway * 0.2;
+        if (chosen && (!pinned || overTry || overFarPick) && !story && (!further || overTry)) {
+          if (overTry || overFarPick) {
             unpin(s);
             pinned = false;
           }
