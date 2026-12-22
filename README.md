@@ -12,22 +12,31 @@ npm run dev                        # http://127.0.0.1:5180
 npm run build && npm run preview   # http://127.0.0.1:4180
 ```
 
+## Release builds
+
+```bash
+npm run itch     # release/brindle-peak-web-<date>.zip: upload to itch.io as an HTML game
+npm run single   # release/Brindle Peak.html: the whole game in one file
+```
+
 ## Controls
 
-Keyboard only. There is no mouse look and no drag; the pointer is hidden over the game.
+Made for a keyboard. There is no mouse look and no drag; the pointer is hidden over the game. On a
+phone or tablet the game shows touch buttons and a stick instead; those have only been tried in an
+emulated phone.
 
 | Key | Does |
 |---|---|
 | `WASD` / arrows | move |
 | `Space` | jump; again in the air to flap; hold while falling to glide |
 | `Shift` | sprint |
-| `E` / `Enter` | interact, advance dialogue |
-| `Q` / `R` | turn the camera left / right |
+| `F` / `Enter` | talk, interact, advance dialogue |
+| `Q` / `E` | look left / right |
 | `Esc` | pause menu; closes whatever overlay is open |
 | `Tab` / `J` | journal |
 | `M` | map (a page of the journal) |
 
-In dialogue, `A`/`D` pick a choice. In the pause menu and journal, the arrows move and change values
+In dialogue, `↑`/`↓` pick a choice and `F` takes it. In the pause menu and journal, the arrows move and change values
 and `Enter` selects. There is no fail state.
 
 ## The game
@@ -40,16 +49,17 @@ and `Enter` selects. There is no fail state.
 - **Activities.** Gate-to-gate races on authored courses, builds that place pieces in the world,
   aimed throws, a photo viewfinder with authored subjects, fishing, skating (a balance meter) and
   sledding.
-- **Content.** 7 zones, 18 NPCs, 22 quests (4 story, 18 errands), 22 activities, 14 feathers,
+- **Content.** 7 zones, 18 NPCs, 22 quests (4 story, 18 errands), 23 activities, 14 feathers,
   60 bells, 12 lantern posts, 20 achievements, 6 fish.
-- **Tech.** three.js 0.186, TypeScript, Vite. No asset files: every mesh is built in code and every
-  sound is synthesised at runtime. The scene renders at 384×216 and is upscaled with nearest
+- **Tech.** three.js 0.186, TypeScript, Vite. Every mesh is built in code and every sound effect is
+  synthesised at runtime; the only asset files are three music tracks (`src/assets/music/`, made with
+  Lyria 3 Pro). The scene renders at 384×216 and is upscaled with nearest
   filtering (`src/game/render/pixelPipeline.ts`).
 
 ## Checks
 
 ```bash
-npm test             # 212 unit tests (vitest) covering core gameplay
+npm test             # 344 unit tests (vitest) covering core gameplay
 npm run typecheck    # tsc --noEmit
 npm run build
 ```
@@ -60,8 +70,9 @@ which exists only in dev builds or when the game is served from localhost. Most 
 server on `127.0.0.1:5182` (`npx vite --port 5182`); `smoke`, `playtest`, `qa-regressions` and
 `contact-sheet` default to the preview server on 4180. `GAME_URL` overrides either.
 
-After editing dialogue, run `tools/verify-copy.sh`: it reassembles `src/data/dialogue.ts` from
-`src/data/dialogue.parts/*.json`, checks the story, and runs the tests and the build.
+After editing dialogue, run `npx vite-node tools/assemble-dialogue.ts`: it reassembles
+`src/data/dialogue.ts` from `src/data/dialogue.parts/*.json` and rejects a malformed node. Then run
+the tests.
 
 ## Docs
 

@@ -14,7 +14,7 @@ import type { JournalModel, JournalSettingsView } from './journalModel';
 import { esc } from './html';
 import { icon } from './icons';
 import { KEY } from '../../core/keys';
-import { CREDITS, LICENCES } from '../../data/credits';
+import { CREDITS, LICENCES, VERSION } from '../../data/credits';
 import { activityOffered } from '../activities/offered';
 
 /** `value` and `note` replace the plain count when a stat has two numbers to tell apart (the bells). */
@@ -274,7 +274,7 @@ export function settingsHTML(settings: (() => JournalSettingsView) | undefined):
 function creditsHTML(): string {
   return (
     '<section class="ui-credits" aria-label="Credits">' +
-    '<h3 class="ui-credits__title">Brindle Peak</h3>' +
+    `<h3 class="ui-credits__title">Brindle Peak <span class="ui-credits__ver">version ${esc(VERSION)}</span></h3>` +
     `<dl class="ui-credits__list">${CREDITS.map((c) => `<dt>${esc(c.role)}</dt><dd>${esc(c.who)}</dd>`).join('')}</dl>` +
     LICENCES.map((l) => `<h4 class="ui-credits__lic">${esc(l.name)}</h4><pre class="ui-credits__text">${esc(l.text)}</pre>`).join('') +
     '</section>'

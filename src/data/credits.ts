@@ -8,6 +8,10 @@
  */
 
 import THREE_LICENSE from '../../node_modules/three/LICENSE?raw';
+// Only the version is bundled (a named JSON import), so a bug report can name the build it came from.
+import { version } from '../../package.json';
+
+export const VERSION = version;
 
 export const MAKER = 'DarksightKellar';
 
@@ -18,7 +22,7 @@ export interface CreditLine {
 
 export const CREDITS: readonly CreditLine[] = [
   { role: 'Made by', who: MAKER },
-  { role: 'Music', who: 'Three tracks made with Lyria 3 Pro, Google’s music model' },
+  { role: 'Music', who: 'Three tracks generated with Lyria 3 Pro, Google’s AI music model' },
   { role: 'Sound', who: 'Every effect and the wind, water and birds are made by the game as it plays' },
   { role: 'Built with', who: 'three.js, under the MIT licence below' },
 ];

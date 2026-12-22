@@ -3,6 +3,7 @@
 
 .ui-credits { margin: 22px 0 4px; padding-top: 14px; border-top: 1px solid var(--snow-sh); }
 .ui-credits__title { margin: 0 0 8px; font-size: 12px; letter-spacing: 5px; text-transform: uppercase; color: var(--snow-hi); }
+.ui-credits__ver { margin-left: 10px; font-size: 10px; letter-spacing: 1px; text-transform: none; opacity: 0.6; }
 .ui-credits__list { display: grid; grid-template-columns: max-content 1fr; column-gap: 16px; row-gap: 6px; margin: 0; font-size: 12px; }
 .ui-credits__list dt { color: var(--snow-mid); }
 .ui-credits__list dd { margin: 0; color: var(--lantern); }
