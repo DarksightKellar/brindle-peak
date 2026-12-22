@@ -118,7 +118,8 @@ export function questsHTML(
     // Critic round 46 met "line under the goal", "the goal only" and "active" on the same page and could
     // not tell which was being followed: whatever E picked now says "following", story or errand.
     const status = on ? 'following' : q.main && q.status === 'active' ? 'the goal'
-      : q.status === 'available' ? 'on offer' : q.status === 'locked' ? 'waiting'
+      // Not "waiting" on each row under the Waiting heading: critic round 163 read it twice per errand.
+      : q.status === 'available' ? 'on offer' : q.status === 'locked' ? ''
       // A finished chapter of the story isn't an errand: critic round 76 counted two "complete" here and
       // read "Errands for villagers 1 of 18" on the end card as a mismatch.
       : q.main && q.status === 'complete' ? 'story, done' : q.status;

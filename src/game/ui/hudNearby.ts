@@ -121,6 +121,10 @@ export function createNearbyNotice(activities: readonly ActivityDef[]): {
           // walking to the named one.
           if (d < 4) return '';
           if (d <= NOTICE_RANGE && (toward || !(next && nextD < d * 0.6))) return line(current, from, d);
+          // Put aside for a nearer thing before its time was up, it is named again after that one: critic
+          // round 163 read the Pinecone Toss, saw the Glade take the line a few steps on, and had to open
+          // the journal to find the toss again.
+          if (d <= NOTICE_RANGE && d >= 4 && next) named.delete(current.id);
         }
       }
       current = null;
