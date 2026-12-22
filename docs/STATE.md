@@ -58,6 +58,10 @@ calls and triangles instead.
 
 - **Frame rate on real hardware** has not been measured, on a computer or a phone. Touch has only
   been tried in an emulated phone.
-- **Music terms:** Google's Gemini API terms (which govern Lyria output through OpenRouter) say Google
-  won't claim ownership, but may make similar music for others; check them before selling the game.
+- **Music terms** (checked 2026-12-22): Google's Gemini API terms, which govern Lyria output through
+  OpenRouter, say Google won't claim ownership of the output, but may make the same or similar music
+  for others. They give no promise that it is original, ask for no set credit, and forbid passing AI
+  output off as made by a person. The game's credit says the tracks were generated with Lyria 3 Pro,
+  and itch's AI disclosure should tick Sound (`docs/STORE.md`). Lyria's own model terms were not
+  found, and AI-only music is generally not copyrightable, so others may reuse the tracks.
 - The rest of the open items, and anything found since, are on `docs/board.html`.
