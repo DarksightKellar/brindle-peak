@@ -1,5 +1,7 @@
 # Store page (itch.io)
 
+Page: https://kellart.itch.io/brindle-peak (saved as a draft 2026-12-24, with the 2026-12-22 zip).
+
 Draft text for the itch.io page. The cover and screenshots are made from the game with headless
 Chromium at 1920×1080. They live in `review/store/`, which is kept out of git.
 
@@ -14,12 +16,12 @@ Chromium at 1920×1080. They live in `review/store/`, which is kept out of git.
 | Mobile friendly | Leave it off. The touch controls have only been tried in an emulated phone |
 | Genre | Adventure |
 | Cover image | `review/store/cover-630x500.png` (or the 1260×1000 copy for sharp screens) |
-| Screenshots | `review/store/screenshots/01` to `07`, in that order |
+| Screenshots | `review/store/screenshots/`: 01, 02, 04, 03, 06, 05 (itch kept six; 07 is not on the page) |
 | AI disclosure | Yes. Tick **Sound** (music from Lyria 3 Pro), **Code** and **Text & Dialog** (written with Claude), and **Graphics** (every model is built by that code) |
 
 ## Short description
 
-A small winter walk across a snowy valley, to fix the radio before the night is out.
+A small winter walk across a snowy valley, to get a quiet radio talking again.
 
 ## Description
 
@@ -29,12 +31,10 @@ Peak.
 
 The way up crosses the whole valley. There is a hamlet with a bakery and a post office, a frozen
 lake you can skate across, warm springs, a pine wood, and a long ridge marked by lantern posts. The
-neighbours along the way all have small troubles of their own, like a lost mitten, a raven who
-keeps records of everything, or an owl who has only ever seen a marten's tracks. You can help them
-or walk on by.
+neighbours along the way all have small troubles of their own: a lost mitten, a boat stuck fast in
+the ice, an owl who has only ever seen a marten's tracks. You can help them or walk on by.
 
-There is no combat, and nothing you can lose. Pip can jump, flap and glide, so you can go
-anywhere you can see. The radio needs a clear night sky to reach the valley, and once it is fixed
+There is no combat, and nothing you can lose. Pip can jump, flap and glide. The radio needs a clear night sky to reach the valley, and once it is fixed
 there is still the walk home.
 
 **What's in the valley**
@@ -43,7 +43,7 @@ there is still the walk home.
   throwing, and photographs.
 - 14 feathers to find (each one gives Pip more breath for running and flapping), 60 bells, and 12 lantern posts to
   light.
-- A journal that keeps your errands, your photos and the map.
+- A journal that keeps your errands and the map.
 
 **How to play**
 
@@ -69,8 +69,8 @@ Pro, Google's AI music model. Every sound effect is made by the game as it runs.
 
 ## Tags
 
-cozy, exploration, winter, snow, low-poly, pixel-art, atmospheric, relaxing, short, cute, birds,
-3d, story-rich, non-violent
+cozy, exploration, winter, low-poly, atmospheric, relaxing, cute, 3d, birds, story-rich (itch takes
+ten at most)
 
 ## Price
 
