@@ -15,7 +15,7 @@ Chromium at 1920×1080. They live in `review/store/`, which is kept out of git.
 | Genre | Adventure |
 | Cover image | `review/store/cover-630x500.png` (or the 1260×1000 copy for sharp screens) |
 | Screenshots | `review/store/screenshots/01` to `07`, in that order |
-| AI disclosure | Yes. Tick **Sound**, for the three music tracks made with Lyria 3 Pro. Graphics, text and code are not AI-generated assets |
+| AI disclosure | Yes. Tick **Sound** (music from Lyria 3 Pro), **Code** and **Text & Dialog** (written with Claude), and **Graphics** (every model is built by that code) |
 
 ## Short description
 
@@ -39,7 +39,7 @@ there is still the walk home.
 
 **What's in the valley**
 
-- 18 neighbours, 22 errands and 23 things to do: races, skating, sledding, fishing, building,
+- 18 neighbours, 18 errands and 23 things to do: races, skating, sledding, fishing, building,
   throwing, and photographs.
 - 14 feathers to find (each one gives Pip more breath for running and flapping), 60 bells, and 12 lantern posts to
   light.
@@ -74,4 +74,4 @@ cozy, exploration, winter, snow, low-poly, pixel-art, atmospheric, relaxing, sho
 
 ## Price
 
-Your call. It can be free, "name your own price" with $0 as the lowest, or paid.
+"Name your own price", with $0 as the lowest (the director's call, 2026-12-24).
