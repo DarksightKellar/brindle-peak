@@ -32,10 +32,10 @@ Peak.
 The way up crosses the whole valley. There is a hamlet with a bakery and a post office, a frozen
 lake you can skate across, warm springs, a pine wood, and a long ridge marked by lantern posts. The
 neighbours along the way all have small troubles of their own: a lost mitten, a boat stuck fast in
-the ice, an owl who has only ever seen a marten's tracks. You can help them or walk on by.
+the ice, an owl who has only ever seen a marten's tracks. Stop and help whenever you like.
 
-There is no combat, and nothing you can lose. Pip can jump, flap and glide. The radio needs a clear night sky to reach the valley, and once it is fixed
-there is still the walk home.
+Pip can jump, flap and glide, and you can take the whole walk at your own pace. The radio needs a
+clear night sky to reach the valley, and once it is fixed there is still the walk home.
 
 **What's in the valley**
 
@@ -47,7 +47,7 @@ there is still the walk home.
 
 **How to play**
 
-It plays in a desktop browser and needs a keyboard.
+Play it in a desktop browser, with a keyboard. The game saves as you go.
 
 | Key | Does |
 |---|---|
@@ -60,12 +60,9 @@ It plays in a desktop browser and needs a keyboard.
 | M | the map |
 | Esc | pause; the pause menu lists every key |
 
-The game saves by itself in your browser.
-
 **Credits**
 
-Made by DarksightKellar. Built with three.js. The three music tracks were generated with Lyria 3
-Pro, Google's AI music model. Every sound effect is made by the game as it runs.
+Made by DarksightKellar. Built with three.js. Music generated with Lyria 3 Pro.
 
 ## Tags
 
