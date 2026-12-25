@@ -47,7 +47,7 @@ clear night sky to reach the valley, and once it is fixed there is still the wal
 
 **How to play**
 
-Play it in a desktop browser, with a keyboard. The game saves as you go.
+Play it in a desktop browser. The game saves as you go.
 
 | Key | Does |
 |---|---|
